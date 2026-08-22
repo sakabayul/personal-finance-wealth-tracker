@@ -3,7 +3,7 @@ import { accountSchema, transactionSchema } from "@/lib/validators/finance";
 import { calculateBudgetUsage, calculateFinancialHealthScore, calculateGoalProgress, calculateInvestmentRoi, calculateMonthlySavings, calculateNetWorth, calculateSavingRate, financialHealthLabel } from "@/lib/calculations";
 import { formatCurrency, formatPercentage } from "@/lib/formatters";
 
- describe("financial calculations", () => {
+describe("financial calculations", () => {
   it("calculates core finance metrics", () => {
     expect(calculateNetWorth(200, 75)).toBe(125);
     expect(calculateMonthlySavings(100, 40)).toBe(60);
