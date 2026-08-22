@@ -1,8 +1,7 @@
 import { TransactionManager } from "@/components/transactions/transaction-manager";
-import { accounts, categories } from "@/data/mock";
-import { transactionService } from "@/services/transaction-service";
+import { appDataService } from "@/services/app-data-service";
 
 export default async function NewTransactionPage() {
-  const transactions = await transactionService.getAll();
+  const [transactions, accounts, categories] = await Promise.all([appDataService.getTransactions(), appDataService.getAccounts(), appDataService.getCategories()]);
   return <main className="mx-auto w-full max-w-7xl px-6 py-8 lg:px-10"><TransactionManager initialTransactions={transactions} accounts={accounts} categories={categories} startOpen /></main>;
 }

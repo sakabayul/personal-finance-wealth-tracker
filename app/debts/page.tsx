@@ -1,6 +1,7 @@
 import { DebtView } from "@/components/debts/debt-view";
-import { debts, dashboard } from "@/data/mock";
+import { appDataService } from "@/services/app-data-service";
 
-export default function DebtsPage() {
+export default async function DebtsPage() {
+  const [debts, dashboard] = await Promise.all([appDataService.getDebts(), appDataService.getDashboard()]);
   return <DebtView debts={debts} monthlyIncome={dashboard.monthlyIncome} />;
 }

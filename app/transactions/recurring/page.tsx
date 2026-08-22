@@ -1,6 +1,7 @@
 import { RecurringManager } from "@/components/transactions/recurring-manager";
-import { accounts, categories, recurringTransactions } from "@/data/mock";
+import { appDataService } from "@/services/app-data-service";
 
-export default function RecurringTransactionsPage() {
+export default async function RecurringTransactionsPage() {
+  const [recurringTransactions, accounts, categories] = await Promise.all([appDataService.getRecurringTransactions(), appDataService.getAccounts(), appDataService.getCategories()]);
   return <RecurringManager initialItems={recurringTransactions} accounts={accounts} categories={categories} />;
 }

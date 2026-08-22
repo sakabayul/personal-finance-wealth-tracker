@@ -1,6 +1,7 @@
 import { CalendarView } from "@/components/calendar/calendar-view";
-import { debts, goals, recurringTransactions, transactions } from "@/data/mock";
+import { appDataService } from "@/services/app-data-service";
 
-export default function CalendarPage() {
-  return <CalendarView recurring={recurringTransactions} debts={debts} goals={goals} transactions={transactions} />;
+export default async function CalendarPage() {
+  const [recurring, debts, goals, transactions] = await Promise.all([appDataService.getRecurringTransactions(), appDataService.getDebts(), appDataService.getGoals(), appDataService.getTransactions()]);
+  return <CalendarView recurring={recurring} debts={debts} goals={goals} transactions={transactions} />;
 }

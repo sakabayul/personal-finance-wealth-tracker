@@ -4,13 +4,13 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { accounts, categories } from "@/data/mock";
+import { appDataService } from "@/services/app-data-service";
 import { formatCurrency, formatDate } from "@/lib/formatters";
 import { transactionService } from "@/services/transaction-service";
 
 export default async function TransactionDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const transaction = await transactionService.getById(id);
+  const [transaction, accounts, categories] = await Promise.all([transactionService.getById(id), appDataService.getAccounts(), appDataService.getCategories()]);
   if (!transaction) notFound();
   const account = accounts.find((item) => item.id === transaction.accountId);
   const category = categories.find((item) => item.id === transaction.categoryId);
